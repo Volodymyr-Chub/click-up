@@ -1,0 +1,136 @@
+.dialog-backdrop {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #24213080;
+  backdrop-filter: blur(3px);
+}
+
+.project-dialog {
+  position: relative;
+  width: min(100%, 410px);
+  padding: 30px;
+  border: 1px solid #eeedf2;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 20px 70px #17152230;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 29px;
+  height: 29px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #858391;
+  font-size: 21px;
+}
+
+.dialog-close:hover {
+  background: #f3f2f6;
+}
+
+.dialog-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 11px;
+  background: #eee8ff;
+  color: #7954e8;
+  font-size: 22px;
+}
+
+.project-dialog h2 {
+  margin: 0;
+  color: #302e3c;
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+
+.project-dialog > p {
+  margin: 8px 0 22px;
+  color: #898794;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.project-dialog label {
+  display: block;
+  margin-bottom: 7px;
+  color: #514f5d;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.project-dialog input {
+  width: 100%;
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid #e3e1e9;
+  border-radius: 7px;
+  outline: 0;
+  color: #343241;
+  font-size: 11px;
+}
+
+.project-dialog input:focus {
+  border-color: #9c81ed;
+  box-shadow: 0 0 0 3px #7954e81a;
+}
+
+.project-dialog input::placeholder {
+  color: #aaa8b3;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.dialog-actions button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.dialog-cancel {
+  background: #f2f1f5;
+  color: #656371;
+}
+
+.dialog-cancel:hover {
+  background: #e9e7ee;
+}
+
+.dialog-create {
+  background: #7954e8;
+  color: #fff;
+}
+
+.dialog-create:not(:disabled):hover {
+  background: #6942dc;
+}
+
+.dialog-create:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (max-width: 700px) {
+  .project-dialog {
+    padding: 25px 21px;
+  }
+}

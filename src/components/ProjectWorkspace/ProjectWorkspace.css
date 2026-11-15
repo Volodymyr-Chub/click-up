@@ -1,0 +1,16 @@
+.project-workspace {
+  min-height: 100vh;
+  background: #f8f8fb;
+}
+
+.workspace-content {
+  min-height: calc(100vh - 58px);
+  padding: 58px 7vw;
+}
+
+@media (max-width: 700px) {
+  .workspace-content {
+    min-height: calc(100vh - 58px);
+    padding: 28px 16px;
+  }
+}
