@@ -5,8 +5,8 @@
   gap: 6px;
   padding: 10px 24px 0;
   overflow-x: auto;
-  border-bottom: 1px solid #e8e6ee;
-  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 .project-tab {
@@ -21,17 +21,21 @@
   border-bottom: 0;
   border-radius: 9px 9px 0 0;
   background: transparent;
-  color: #777583;
+  color: var(--color-text-secondary);
   font-size: 12px;
   white-space: nowrap;
 }
 
 .project-tab.is-active {
   margin-bottom: -1px;
-  border-color: #e8e6ee;
-  background: #f8f8fb;
-  color: #33313f;
+  border: 1px solid var(--color-accent);
+  background: var(--color-background);
+  color: var(--color-text);
   font-weight: 650;
+}
+
+.project-tab.is-active::before {
+  display: none;
 }
 
 .project-tab:not(.home-tab)::before {
@@ -46,7 +50,7 @@
 }
 
 .tab-home-icon {
-  color: #7954e8;
+  color: var(--color-accent);
   font-size: 17px;
 }
 
@@ -73,32 +77,40 @@
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: #a4a2ad;
+  color: var(--color-text-muted);
   font-size: 15px;
 }
 
 .close-project:hover {
-  background: #e9e7ef;
-  color: #4a4856;
+  background: var(--color-surface-hover);
+  color: var(--color-text);
 }
 
 .add-project-tab {
   align-self: center;
-  width: 30px;
-  height: 30px;
+  display: grid;
+  width: 24px;
+  height: 24px;
   flex: 0 0 auto;
   margin: 0 0 5px 2px;
-  border: 1px dashed #d5d2df;
-  border-radius: 8px;
-  background: #fff;
-  color: #7954e8;
-  font-size: 20px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-accent);
+  font-size: 23px;
   line-height: 1;
 }
 
 .add-project-tab:hover {
-  border-color: #7954e8;
-  background: #f5f1ff;
+  color: var(--color-accent-hover);
+}
+
+.add-project-tab svg {
+  display: block;
+  width: 1em;
+  height: 1em;
 }
 
 @media (max-width: 700px) {

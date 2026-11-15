@@ -11,12 +11,13 @@
   place-items: center;
   margin-bottom: 25px;
   border-radius: 12px;
-  font-size: 24px;
+  color: var(--color-accent);
+  font-size: 32px;
 }
 
 .project-page h1 {
   margin: 0;
-  color: #2b2938;
+  color: var(--color-text);
   font-size: clamp(26px, 4vw, 36px);
   font-weight: 700;
   letter-spacing: -1.3px;
@@ -24,7 +25,7 @@
 
 .project-page .home-eyebrow {
   margin: 0 0 9px;
-  color: #898694;
+  color: var(--color-text-muted);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -33,7 +34,7 @@
 .project-page .home-description {
   max-width: 490px;
   margin: 8px 0 0;
-  color: #858391;
+  color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.65;
 }
@@ -44,10 +45,10 @@
   gap: 9px;
   margin-top: 53px;
   padding: 48px 20px;
-  border: 1px dashed #dcd9e5;
+  border: 1px dashed var(--color-border-strong);
   border-radius: 13px;
-  background: #ffffffa6;
-  color: #848290;
+  background: #222222a6;
+  color: var(--color-text-secondary);
   text-align: center;
 }
 
@@ -58,13 +59,13 @@
   place-items: center;
   margin-bottom: 4px;
   border-radius: 11px;
-  background: #f0ecfa;
-  color: #7954e8;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 22px;
 }
 
 .project-empty-state strong {
-  color: #4c4a58;
+  color: var(--color-text);
   font-size: 13px;
 }
 

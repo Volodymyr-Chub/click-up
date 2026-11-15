@@ -1,3 +1,5 @@
+import { FaCirclePlus } from 'react-icons/fa6';
+import { FaHome } from 'react-icons/fa';
 import './ProjectTabs.css';
 
 function ProjectTabs({ projects, activeProjectId, onSelect, onCreate, onClose }) {
@@ -16,7 +18,7 @@ function ProjectTabs({ projects, activeProjectId, onSelect, onCreate, onClose })
         role="tab"
         aria-selected={activeProjectId === null}
       >
-        <span className="tab-home-icon" aria-hidden="true">⌂</span>
+        <span className="tab-home-icon" aria-hidden="true"><FaHome /></span>
         <span>Home</span>
       </button>
       {projects.map((project) => (
@@ -51,7 +53,7 @@ function ProjectTabs({ projects, activeProjectId, onSelect, onCreate, onClose })
         aria-label="Create new project"
         title="Create new project"
       >
-        +
+        <FaCirclePlus />
       </button>
     </div>
   );

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PiShootingStarFill } from 'react-icons/pi';
 import './CreateProjectDialog.css';
 
 function CreateProjectDialog({ onClose, onCreate }) {
@@ -35,9 +36,9 @@ function CreateProjectDialog({ onClose, onCreate }) {
         >
           ×
         </button>
-        <span className="dialog-icon" aria-hidden="true">✳</span>
+        <span className="dialog-icon" aria-hidden="true"><PiShootingStarFill /></span>
         <h2 id="project-dialog-title">Create a new project</h2>
-        <p>Give your project a name. You can open it anytime from the tab bar.</p>
+        <p>Give your project a name. You can open it from the sidebar or tab bar.</p>
         <label htmlFor="project-name">Project name</label>
         <input
           autoFocus

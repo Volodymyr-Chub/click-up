@@ -1,3 +1,4 @@
+import { PiShootingStarFill } from 'react-icons/pi';
 import './ProjectPage.css';
 
 function ProjectPage({ project }) {
@@ -5,10 +6,9 @@ function ProjectPage({ project }) {
     <section className="project-page">
       <span
         className="project-page-icon"
-        style={{ backgroundColor: `${project.color}18`, color: project.color }}
         aria-hidden="true"
       >
-        ✳
+        <PiShootingStarFill />
       </span>
       <p className="home-eyebrow">PROJECT</p>
       <h1>{project.name}</h1>

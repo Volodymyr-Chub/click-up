@@ -5,10 +5,9 @@ import ProjectPage from '../ProjectPage/ProjectPage';
 import ProjectTabs from '../ProjectTabs/ProjectTabs';
 import './ProjectWorkspace.css';
 
-const projectColors = ['#8b5cf6', '#16a085', '#ed7d3a', '#3979e8', '#db4f83'];
+const projectColors = ['#ffd21f', '#e6b800', '#f0ca55', '#c89f00', '#f5d76e'];
 
-function ProjectWorkspace({ activeProjectId, onActiveTabChange }) {
-  const [projects, setProjects] = useState([]);
+function ProjectWorkspace({ projects, onProjectsChange, activeProjectId, onActiveTabChange }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const activeProject = projects.find((project) => project.id === activeProjectId);
@@ -27,13 +26,13 @@ function ProjectWorkspace({ activeProjectId, onActiveTabChange }) {
       name,
       color: projectColors[projects.length % projectColors.length],
     };
-    setProjects((currentProjects) => [...currentProjects, project]);
+    onProjectsChange((currentProjects) => [...currentProjects, project]);
     setIsDialogOpen(false);
     selectTab(project.id);
   }
 
   function closeProject(projectId) {
-    setProjects((currentProjects) => currentProjects.filter((project) => project.id !== projectId));
+    onProjectsChange((currentProjects) => currentProjects.filter((project) => project.id !== projectId));
     if (activeProjectId === projectId) {
       selectTab(null);
     }

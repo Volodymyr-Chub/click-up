@@ -1,17 +1,20 @@
+import { PiShootingStarFill } from 'react-icons/pi';
 import './HomePage.css';
+import { FaCirclePlus } from "react-icons/fa6";
 
 function HomePage({ projects, onCreateProject, onSelectProject }) {
   return (
     <section className="home-page">
       <div className="home-intro">
-        <span className="home-sparkle" aria-hidden="true">✳</span>
+        <span className="home-sparkle" aria-hidden="true"><PiShootingStarFill /></span>
         <p className="home-eyebrow">YOUR WORKSPACE</p>
         <h1>Welcome to Home</h1>
         <p className="home-description">
           Keep your projects together and open the one you want from the tabs above.
         </p>
         <button className="create-project-button" onClick={onCreateProject}>
-          <span>+</span> Create a project
+          <span><FaCirclePlus />
+</span> Create a project
         </button>
       </div>
       {projects.length > 0 && (

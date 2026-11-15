@@ -1,9 +1,27 @@
+:root {
+  color-scheme: dark;
+  --color-background: #191919;
+  --color-surface: #222222;
+  --color-surface-raised: #292929;
+  --color-surface-hover: #303030;
+  --color-border: #383838;
+  --color-border-strong: #4a4a4a;
+  --color-text: #ededed;
+  --color-text-secondary: #b5b5b5;
+  --color-text-muted: #8e8e8e;
+  --color-accent: #ffd21f;
+  --color-accent-hover: #e6b800;
+  --color-accent-soft: #3c3416;
+  --color-accent-border: #665618;
+  --color-accent-text: #191919;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #f8f8fb;
-  color: #242331;
+  background: var(--color-background);
+  color: var(--color-text);
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -20,6 +38,13 @@ input {
 
 button {
   cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 .app-shell {
