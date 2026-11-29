@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { LuEye, LuEyeOff, LuSearch, LuSparkles } from 'react-icons/lu';
+import DatePicker from '../DatePicker/DatePicker';
 import {
   createDemoAccount,
   isEnglishName,
@@ -147,10 +148,12 @@ function AuthScreen({ onContinueToDemo, onAuthenticated }) {
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [name, setName] = useState('');
+  const [birthDate, setBirthDate] = useState('');
   const isRegister = mode === 'register';
 
   function changeMode(nextMode) {
     setMode(nextMode);
+    setBirthDate('');
     setMessage('');
   }
 
@@ -234,14 +237,18 @@ function AuthScreen({ onContinueToDemo, onAuthenticated }) {
           {isRegister && (
             <div className="auth-field">
               <label htmlFor="auth-birth-date">Date of birth</label>
-              <input
+              <DatePicker
                 id="auth-birth-date"
-                lang="en-US"
+                label="Date of birth"
                 max={getMaximumBirthDate()}
                 min="1900-01-01"
+                onChange={setBirthDate}
+                value={birthDate}
+              />
+              <input
                 name="birthDate"
-                required
-                type="date"
+                type="hidden"
+                value={birthDate}
               />
             </div>
           )}

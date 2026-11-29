@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { LuLogOut, LuTrash2 } from 'react-icons/lu';
+import { LuCheck, LuChevronDown, LuLogOut, LuTrash2 } from 'react-icons/lu';
 import {
   deleteDemoAccount,
   isAtLeast12YearsOld,
@@ -9,10 +9,98 @@ import {
   updateDemoAccount,
 } from '../AuthScreen/demoAccounts';
 import { getAvatarInitials } from '../Profile/avatarUtils';
+import DatePicker from '../DatePicker/DatePicker';
 import './Settings.css';
 
 const maxAvatarSize = 1024 * 1024;
 const allowedAvatarTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+function SettingsSelect({ value, options, onChange, label }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const selectRef = useRef(null);
+  const selectedOption = options.find((option) => option.value === value) || options[0];
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    function closeOnOutsideClick(event) {
+      if (!selectRef.current?.contains(event.target)) setIsOpen(false);
+    }
+
+    document.addEventListener('mousedown', closeOnOutsideClick);
+    return () => document.removeEventListener('mousedown', closeOnOutsideClick);
+  }, [isOpen]);
+
+  return (
+    <div className="settings-select" ref={selectRef}>
+      <button
+        className="settings-select-trigger"
+        type="button"
+        aria-label={label}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((open) => !open)}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setIsOpen(false);
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            setIsOpen(true);
+          }
+        }}
+      >
+        <span>{selectedOption?.label}</span>
+        <LuChevronDown className={isOpen ? 'is-open' : ''} aria-hidden="true" />
+      </button>
+      {isOpen && (
+        <div
+          className="settings-select-menu"
+          role="listbox"
+          aria-label={label}
+          onKeyDown={(event) => {
+            const items = Array.from(event.currentTarget.querySelectorAll('[role="option"]'));
+            const currentIndex = items.indexOf(document.activeElement);
+            let nextIndex = currentIndex;
+
+            if (event.key === 'Escape') {
+              setIsOpen(false);
+              selectRef.current?.querySelector('.settings-select-trigger')?.focus();
+            } else if (event.key === 'ArrowDown') {
+              nextIndex = (currentIndex + 1) % items.length;
+            } else if (event.key === 'ArrowUp') {
+              nextIndex = (currentIndex - 1 + items.length) % items.length;
+            } else if (event.key === 'Home') {
+              nextIndex = 0;
+            } else if (event.key === 'End') {
+              nextIndex = items.length - 1;
+            } else {
+              return;
+            }
+
+            event.preventDefault();
+            items[nextIndex]?.focus();
+          }}
+        >
+          {options.map((option) => (
+            <button
+              className={`settings-select-option${option.value === value ? ' is-selected' : ''}`}
+              key={option.value}
+              type="button"
+              role="option"
+              aria-selected={option.value === value}
+              onClick={() => {
+                onChange(option.value);
+                setIsOpen(false);
+              }}
+            >
+              <span>{option.label}</span>
+              {option.value === value && <LuCheck aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function SettingsPage({ user, onUserChange, onLogout, onAccountDeleted, language, onLanguageChange, onAvatarChange }) {
   const avatarInputRef = useRef(null);
@@ -289,14 +377,11 @@ function SettingsPage({ user, onUserChange, onLogout, onAccountDeleted, language
           </label>
           <label>
             <span>{t.birthDate}</span>
-            <input
-              lang="en-US"
-              type="date"
+            <DatePicker
               min="1900-01-01"
               max={getMaximumBirthDate()}
               value={birthDate}
-              onChange={(event) => setBirthDate(event.target.value)}
-              required
+              onChange={setBirthDate}
             />
           </label>
           <label>
@@ -348,37 +433,47 @@ function SettingsPage({ user, onUserChange, onLogout, onAccountDeleted, language
         <div className="settings-form">
           <label>
             <span>{t.colorMode}</span>
-            <select value={colorMode} onChange={(event) => setColorMode(event.target.value)}>
-              <option value="dark">Dark</option>
-              <option value="light">Light</option>
-            </select>
+            <SettingsSelect
+              label={t.colorMode}
+              value={colorMode}
+              options={[
+                {
+                  value: 'dark',
+                  label: language === 'Українська' ? 'Темний' : language === 'Русский' ? 'Тёмный' : 'Dark',
+                },
+                {
+                  value: 'light',
+                  label: language === 'Українська' ? 'Світлий' : language === 'Русский' ? 'Светлый' : 'Light',
+                },
+              ]}
+              onChange={setColorMode}
+            />
           </label>
           <label>
             <span>{t.language}</span>
-            <select
+            <SettingsSelect
+              label={t.language}
               value={language}
-              onChange={(event) => {
-                savePreferences(event.target.value, timeZone);
-              }}
-            >
-              <option>English</option>
-              <option>Українська</option>
-              <option>Русский</option>
-            </select>
+              options={[
+                { value: 'English', label: 'English' },
+                { value: 'Українська', label: 'Українська' },
+                { value: 'Русский', label: 'Русский' },
+              ]}
+              onChange={(nextLanguage) => savePreferences(nextLanguage, timeZone)}
+            />
           </label>
           <label>
             <span>{t.timeZone}</span>
-            <select
+            <SettingsSelect
+              label={t.timeZone}
               value={timeZone}
-              onChange={(event) => {
-                setTimeZone(event.target.value);
-                savePreferences(language, event.target.value);
+              options={Array.from(new Set([timeZone, 'UTC', 'Europe/London', 'Europe/Kyiv', 'Europe/Berlin', 'America/New_York', 'America/Los_Angeles']))
+                .map((zone) => ({ value: zone, label: zone }))}
+              onChange={(nextTimeZone) => {
+                setTimeZone(nextTimeZone);
+                savePreferences(language, nextTimeZone);
               }}
-            >
-              {Array.from(new Set([timeZone, 'UTC', 'Europe/London', 'Europe/Kyiv', 'Europe/Berlin', 'America/New_York', 'America/Los_Angeles'])).map((zone) => (
-                <option key={zone} value={zone}>{zone}</option>
-              ))}
-            </select>
+            />
           </label>
         </div>
       </section>

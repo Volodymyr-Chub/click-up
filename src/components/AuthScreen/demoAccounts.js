@@ -162,6 +162,21 @@ export async function signInDemoAccount(email, password) {
   };
 }
 
+export function getDemoAccountByEmail(email) {
+  const normalizedEmail = email.trim().toLowerCase();
+  const account = getAccounts().find((savedAccount) => savedAccount.email === normalizedEmail);
+  if (!account) return null;
+
+  return {
+    name: account.name,
+    email: account.email,
+    jobTitle: account.jobTitle || '',
+    location: account.location || '',
+    birthDate: account.birthDate || '',
+    avatar: account.avatar || '',
+  };
+}
+
 export async function updateDemoAccount(email, updates) {
   const normalizedEmail = email.trim().toLowerCase();
   const accounts = getAccounts();

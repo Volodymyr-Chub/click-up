@@ -2,8 +2,21 @@ import { useState } from 'react';
 import { PiShootingStarFill } from 'react-icons/pi';
 import './CreateProjectDialog.css';
 
-function CreateProjectDialog({ onClose, onCreate }) {
+function CreateProjectDialog({ onClose, onCreate, language }) {
   const [projectName, setProjectName] = useState('');
+  const labels = {
+    Українська: {
+      close: 'Закрити діалог', title: 'Створити новий проєкт', description: 'Дай проєкту назву. Його можна буде відкрити на бічній панелі або у вкладках.',
+      name: 'Назва проєкту', placeholder: 'наприклад, Редизайн сайту', cancel: 'Скасувати', create: 'Створити проєкт',
+    },
+    Русский: {
+      close: 'Закрыть диалог', title: 'Создать новый проект', description: 'Дай проекту название. Его можно будет открыть на боковой панели или во вкладках.',
+      name: 'Название проекта', placeholder: 'например, Редизайн сайта', cancel: 'Отмена', create: 'Создать проект',
+    },
+  }[language] || {
+    close: 'Close dialog', title: 'Create a new project', description: 'Give your project a name. You can open it from the sidebar or tab bar.',
+    name: 'Project name', placeholder: 'e.g. Website redesign', cancel: 'Cancel', create: 'Create project',
+  };
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -31,29 +44,29 @@ function CreateProjectDialog({ onClose, onCreate }) {
         <button
           className="dialog-close"
           type="button"
-          aria-label="Close dialog"
+          aria-label={labels.close}
           onClick={onClose}
         >
           ×
         </button>
         <span className="dialog-icon" aria-hidden="true"><PiShootingStarFill /></span>
-        <h2 id="project-dialog-title">Create a new project</h2>
-        <p>Give your project a name. You can open it from the sidebar or tab bar.</p>
-        <label htmlFor="project-name">Project name</label>
+        <h2 id="project-dialog-title">{labels.title}</h2>
+        <p>{labels.description}</p>
+        <label htmlFor="project-name">{labels.name}</label>
         <input
           autoFocus
           id="project-name"
           maxLength={40}
           onChange={(event) => setProjectName(event.target.value)}
-          placeholder="e.g. Website redesign"
+          placeholder={labels.placeholder}
           value={projectName}
         />
         <div className="dialog-actions">
           <button className="dialog-cancel" type="button" onClick={onClose}>
-            Cancel
+            {labels.cancel}
           </button>
           <button className="dialog-create" type="submit" disabled={!projectName.trim()}>
-            Create project
+            {labels.create}
           </button>
         </div>
       </form>

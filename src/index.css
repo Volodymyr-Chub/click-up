@@ -47,7 +47,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -56,10 +57,35 @@ button {
 }
 
 button:focus-visible,
-a:focus-visible,
-input:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+html:root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):focus-visible,
+html:root select:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
+  box-shadow: none;
+}
+
+select {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] select {
+  color-scheme: light;
+}
+
+select option {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+select option:checked,
+select option:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
 }
 
 .app-shell {

@@ -41,7 +41,7 @@ function Sidebar({
       workspace: 'РОБОЧИЙ ПРОСТІР',
       Projects: 'Проєкти',
       Docs: 'Документи',
-      Goals: 'Цілі',
+      Objectives: 'Цілі',
       Settings: 'Налаштування',
       Home: 'Головна',
     }
@@ -55,7 +55,7 @@ function Sidebar({
         workspace: 'РАБОЧЕЕ ПРОСТРАНСТВО',
         Projects: 'Проекты',
         Docs: 'Документы',
-        Goals: 'Цели',
+        Objectives: 'Цели',
         Settings: 'Настройки',
         Home: 'Главная',
       }
@@ -69,7 +69,7 @@ function Sidebar({
   ];
   const workspaceItems = [
     { label: labels?.Docs || 'Docs', Icon: LuFileText },
-    { label: labels?.Goals || 'Goals', Icon: LuTarget },
+    { label: labels?.Objectives || 'Objectives', Icon: LuTarget },
   ];
 
   return (

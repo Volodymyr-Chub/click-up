@@ -118,26 +118,6 @@
   color: var(--color-text-muted);
 }
 
-.auth-field input[type="date"] {
-  color-scheme: dark;
-  accent-color: var(--color-accent);
-  color: var(--color-text-muted);
-}
-
-.auth-field input[type="date"]::-webkit-datetime-edit,
-.auth-field input[type="date"]::-webkit-datetime-edit-text,
-.auth-field input[type="date"]::-webkit-datetime-edit-month-field,
-.auth-field input[type="date"]::-webkit-datetime-edit-day-field,
-.auth-field input[type="date"]::-webkit-datetime-edit-year-field {
-  color: var(--color-text-muted);
-}
-
-.auth-field input[type="date"]::-webkit-calendar-picker-indicator {
-  opacity: 0.55;
-  filter: grayscale(1);
-  cursor: pointer;
-}
-
 .country-picker {
   position: relative;
 }

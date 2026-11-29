@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import AuthScreen from './components/AuthScreen/AuthScreen';
-import { updateDemoAccountAvatar } from './components/AuthScreen/demoAccounts';
+import { getDemoAccountByEmail, updateDemoAccountAvatar } from './components/AuthScreen/demoAccounts';
 import Sidebar from './components/Sidebar/Sidebar';
 import ProfilePage from './components/Profile/ProfilePage';
 import SettingsPage from './components/Settings/SettingsPage';
@@ -8,9 +8,29 @@ import InboxPage from './components/Inbox/InboxPage';
 import CalendarPage from './components/Calendar/CalendarPage';
 import ProjectWorkspace from './components/ProjectWorkspace/ProjectWorkspace';
 
+const sessionKey = 'click-up-session';
+
+function restoreSession() {
+  try {
+    const savedSession = localStorage.getItem(sessionKey);
+    if (savedSession === 'guest') {
+      return { isDemoOpen: true, currentUser: null };
+    }
+    if (savedSession) {
+      const currentUser = getDemoAccountByEmail(savedSession);
+      if (currentUser) return { isDemoOpen: true, currentUser };
+      localStorage.removeItem(sessionKey);
+    }
+  } catch {
+    return { isDemoOpen: false, currentUser: null };
+  }
+
+  return { isDemoOpen: false, currentUser: null };
+}
+
 function App() {
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
-  const [currentUser, setCurrentUser] = useState(null);
+  const [session, setSession] = useState(restoreSession);
+  const { isDemoOpen, currentUser } = session;
   const [projects, setProjects] = useState([]);
   const [activeProjectId, setActiveProjectId] = useState(null);
   const [activePage, setActivePage] = useState('home');
@@ -36,22 +56,45 @@ function App() {
       updateDemoAccountAvatar(currentUser.email, avatar);
     }
 
-    setCurrentUser((user) => ({
-      ...user,
-      name: user?.name || 'Your name',
-      email: user?.email || '',
-      avatar,
+    setSession((currentSession) => ({
+      ...currentSession,
+      currentUser: {
+        ...currentSession.currentUser,
+        name: currentSession.currentUser?.name || 'Your name',
+        email: currentSession.currentUser?.email || '',
+        avatar,
+      },
     }));
+  }
+
+  function handleAuthenticated(user) {
+    localStorage.setItem(sessionKey, user.email);
+    setSession({ isDemoOpen: true, currentUser: user });
+  }
+
+  function handleUserChange(user) {
+    if (currentUser?.email) {
+      localStorage.setItem(sessionKey, user.email);
+    }
+    setSession((currentSession) => ({ ...currentSession, currentUser: user }));
+  }
+
+  function openGuestDemo() {
+    localStorage.setItem(sessionKey, 'guest');
+    setSession({ isDemoOpen: true, currentUser: null });
+  }
+
+  function clearSession() {
+    localStorage.removeItem(sessionKey);
+    setSession({ isDemoOpen: false, currentUser: null });
+    setActivePage('home');
   }
 
   if (!isDemoOpen) {
     return (
       <AuthScreen
-        onAuthenticated={(user) => {
-          setCurrentUser(user);
-          setIsDemoOpen(true);
-        }}
-        onContinueToDemo={() => setIsDemoOpen(true)}
+        onAuthenticated={handleAuthenticated}
+        onContinueToDemo={openGuestDemo}
       />
     );
   }
@@ -94,11 +137,12 @@ function App() {
             onProjectsChange={setProjects}
             activeProjectId={activeProjectId}
             onActiveTabChange={setActiveProjectId}
+            language={language}
           />
         </div>
         {activePage === 'profile' && (
           <div className="workspace-content">
-            <ProfilePage user={currentUser} />
+            <ProfilePage user={currentUser} language={language} />
           </div>
         )}
         {activePage === 'inbox' && (
@@ -115,20 +159,12 @@ function App() {
           <div className="workspace-content">
             <SettingsPage
               user={currentUser}
-              onUserChange={setCurrentUser}
+              onUserChange={handleUserChange}
               onAvatarChange={handleAvatarChange}
               language={language}
               onLanguageChange={setLanguage}
-              onLogout={() => {
-                setIsDemoOpen(false);
-                setCurrentUser(null);
-                setActivePage('home');
-              }}
-              onAccountDeleted={() => {
-                setIsDemoOpen(false);
-                setCurrentUser(null);
-                setActivePage('home');
-              }}
+              onLogout={clearSession}
+              onAccountDeleted={clearSession}
             />
           </div>
         )}
