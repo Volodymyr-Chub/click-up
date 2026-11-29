@@ -17,23 +17,59 @@ import './Sidebar.css';
 function Sidebar({
   onHomeClick,
   isHome,
+  onInboxClick,
+  isInbox,
+  onCalendarClick,
+  isCalendar,
   onProfileClick,
   isProfile,
+  onSettingsClick,
+  isSettings,
+  language,
   user,
   projects,
   activeProjectId,
   onProjectClick,
 }) {
+  const labels = language === 'Українська'
+    ? {
+      Inbox: 'Вхідні',
+      Calendar: 'Календар',
+      MyTasks: 'Мої завдання',
+      Favorites: 'Обране',
+      Notifications: 'Сповіщення',
+      workspace: 'РОБОЧИЙ ПРОСТІР',
+      Projects: 'Проєкти',
+      Docs: 'Документи',
+      Goals: 'Цілі',
+      Settings: 'Налаштування',
+      Home: 'Головна',
+    }
+    : language === 'Русский'
+      ? {
+        Inbox: 'Входящие',
+        Calendar: 'Календарь',
+        MyTasks: 'Мои задачи',
+        Favorites: 'Избранное',
+        Notifications: 'Уведомления',
+        workspace: 'РАБОЧЕЕ ПРОСТРАНСТВО',
+        Projects: 'Проекты',
+        Docs: 'Документы',
+        Goals: 'Цели',
+        Settings: 'Настройки',
+        Home: 'Главная',
+      }
+      : null;
   const primaryItems = [
-    { label: 'Inbox', Icon: LuInbox },
-    { label: 'Calendar', Icon: LuCalendarDays },
-    { label: 'My Tasks', Icon: LuListTodo },
-    { label: 'Favorites', Icon: LuStar },
-    { label: 'Notifications', Icon: LuBell },
+    { label: labels?.Inbox || 'Inbox', Icon: LuInbox, onClick: onInboxClick, active: isInbox },
+    { label: labels?.Calendar || 'Calendar', Icon: LuCalendarDays, onClick: onCalendarClick, active: isCalendar },
+    { label: labels?.MyTasks || 'My Tasks', Icon: LuListTodo },
+    { label: labels?.Favorites || 'Favorites', Icon: LuStar },
+    { label: labels?.Notifications || 'Notifications', Icon: LuBell },
   ];
   const workspaceItems = [
-    { label: 'Docs', Icon: LuFileText },
-    { label: 'Goals', Icon: LuTarget },
+    { label: labels?.Docs || 'Docs', Icon: LuFileText },
+    { label: labels?.Goals || 'Goals', Icon: LuTarget },
   ];
 
   return (
@@ -59,18 +95,25 @@ function Sidebar({
           aria-current={isHome ? 'page' : undefined}
         >
           <span className="nav-icon" aria-hidden="true"><LuHouse /></span>
-          <span>Home</span>
+          <span>{labels?.Home || 'Home'}</span>
         </button>
-        {primaryItems.map(({ label, Icon }) => (
-          <button className="nav-item nav-item-placeholder" key={label} type="button" disabled>
+        {primaryItems.map(({ label, Icon, onClick, active }) => (
+          <button
+            className={`nav-item${active ? ' is-active' : ' nav-item-placeholder'}`}
+            key={label}
+            type="button"
+            disabled={!onClick}
+            onClick={onClick}
+            aria-current={active ? 'page' : undefined}
+          >
             <span className="nav-icon" aria-hidden="true"><Icon /></span>
             <span>{label}</span>
           </button>
         ))}
-        <p className="nav-section-label">WORKSPACE</p>
+        <p className="nav-section-label">{labels?.workspace || 'WORKSPACE'}</p>
         <button className="nav-item nav-item-placeholder" type="button" disabled>
           <span className="nav-icon" aria-hidden="true"><LuFolderKanban /></span>
-          <span>Projects</span>
+          <span>{labels?.Projects || 'Projects'}</span>
         </button>
         {projects.map((project) => (
           <button
@@ -93,9 +136,14 @@ function Sidebar({
         ))}
       </nav>
       <div className="sidebar-footer">
-        <button className="nav-item nav-item-placeholder" type="button" disabled>
+        <button
+          className={`nav-item${isSettings ? ' is-active' : ''}`}
+          type="button"
+          onClick={onSettingsClick}
+          aria-current={isSettings ? 'page' : undefined}
+        >
           <span className="nav-icon" aria-hidden="true"><LuSettings /></span>
-          <span>Settings</span>
+          <span>{labels?.Settings || 'Settings'}</span>
         </button>
         <Profile onClick={onProfileClick} isActive={isProfile} user={user} />
       </div>

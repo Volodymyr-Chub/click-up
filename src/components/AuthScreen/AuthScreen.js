@@ -3,6 +3,7 @@ import { LuEye, LuEyeOff, LuSearch, LuSparkles } from 'react-icons/lu';
 import {
   createDemoAccount,
   isEnglishName,
+  isAtLeast12YearsOld,
   MAX_JOB_TITLE_LENGTH,
   MAX_NAME_LENGTH,
   sanitizeEnglishName,
@@ -18,6 +19,14 @@ const countries = Array.from({ length: 26 * 26 }, (_, index) => {
 })
   .filter(({ code, name }) => name && name !== code && name !== 'Unknown Region' && !nonCountryRegions.has(code))
   .sort((first, second) => first.name.localeCompare(second.name, 'en'));
+
+function getMaximumBirthDate() {
+  const today = new Date();
+  const year = today.getFullYear() - 12;
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 function CountryPicker() {
   const [query, setQuery] = useState('');
@@ -152,8 +161,13 @@ function AuthScreen({ onContinueToDemo, onAuthenticated }) {
     const confirmation = formData.get('password-confirmation');
     const location = formData.get('location');
     const name = formData.get('name');
+    const birthDate = formData.get('birthDate');
     if (isRegister && !isEnglishName(name)) {
       setMessage('Use English letters for your name.');
+      return;
+    }
+    if (isRegister && !isAtLeast12YearsOld(birthDate)) {
+      setMessage('You must be at least 12 years old.');
       return;
     }
     if (isRegister && password !== confirmation) {
@@ -174,7 +188,8 @@ function AuthScreen({ onContinueToDemo, onAuthenticated }) {
           formData.get('email'),
           password,
           formData.get('jobTitle') || '',
-          formData.get('location') || ''
+          formData.get('location') || '',
+          birthDate
         )
         : await signInDemoAccount(formData.get('email'), password);
       onAuthenticated(account);
@@ -195,7 +210,7 @@ function AuthScreen({ onContinueToDemo, onAuthenticated }) {
 
         <header className="auth-header">
           <h1 id="auth-title">{isRegister ? 'Create your account' : 'Sign in to your account'}</h1>
-          <p>{isRegister ? 'Enter your details to get started.' : 'Enter your account details to continue.'}</p>
+          {!isRegister && <p>Enter your account details to continue.</p>}
         </header>
 
         <form className="auth-form" onSubmit={handleSubmit} key={mode}>
@@ -213,7 +228,21 @@ function AuthScreen({ onContinueToDemo, onAuthenticated }) {
                 required
                 value={name}
               />
-              <span className="auth-field-hint">Use English letters only.</span>
+            </div>
+          )}
+
+          {isRegister && (
+            <div className="auth-field">
+              <label htmlFor="auth-birth-date">Date of birth</label>
+              <input
+                id="auth-birth-date"
+                lang="en-US"
+                max={getMaximumBirthDate()}
+                min="1900-01-01"
+                name="birthDate"
+                required
+                type="date"
+              />
             </div>
           )}
 
@@ -285,10 +314,14 @@ function AuthScreen({ onContinueToDemo, onAuthenticated }) {
         <button className="auth-demo-link" type="button" onClick={onContinueToDemo}>
           Continue to demo without signing in
         </button>
-        <p className="auth-disclaimer">Demo accounts are stored in this browser only. This is not a production sign-in system.</p>
       </section>
     </main>
   );
 }
 
 export default AuthScreen;
+
+
+
+
+

@@ -16,6 +16,21 @@
   --color-accent-text: #191919;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-hover: #eef0f3;
+  --color-border: #dfe3e8;
+  --color-border-strong: #c8ced6;
+  --color-text: #202124;
+  --color-text-secondary: #5f6368;
+  --color-text-muted: #80858b;
+  --color-accent-soft: #fff4bd;
+  --color-accent-border: #d6b300;
+}
+
 body {
   margin: 0;
   min-width: 320px;
