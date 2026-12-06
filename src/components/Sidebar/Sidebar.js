@@ -6,7 +6,6 @@ import {
   LuHouse,
   LuInbox,
   LuListTodo,
-  LuSettings,
   LuSparkles,
   LuStar,
   LuTarget,
@@ -46,7 +45,6 @@ function Sidebar({
       Projects: 'Проєкти',
       Docs: 'Документи',
       Objectives: 'Цілі',
-      Settings: 'Налаштування',
       Home: 'Головна',
     }
     : language === 'Русский'
@@ -60,7 +58,6 @@ function Sidebar({
         Projects: 'Проекты',
         Docs: 'Документы',
         Objectives: 'Цели',
-        Settings: 'Настройки',
         Home: 'Главная',
       }
       : null;
@@ -145,16 +142,14 @@ function Sidebar({
         ))}
       </nav>
       <div className="sidebar-footer">
-        <button
-          className={`nav-item${isSettings ? ' is-active' : ''}`}
-          type="button"
-          onClick={onSettingsClick}
-          aria-current={isSettings ? 'page' : undefined}
-        >
-          <span className="nav-icon" aria-hidden="true"><LuSettings /></span>
-          <span>{labels?.Settings || 'Settings'}</span>
-        </button>
-        <Profile onClick={onProfileClick} isActive={isProfile} user={user} />
+        <Profile
+          onClick={onProfileClick}
+          isActive={isProfile}
+          user={user}
+          onSettingsClick={onSettingsClick}
+          isSettings={isSettings}
+          language={language}
+        />
       </div>
     </aside>
   );

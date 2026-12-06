@@ -1,13 +1,19 @@
+.profile-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .profile-card {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 0;
+  min-width: 0;
+  flex: 1;
   padding: 8px 8px 2px;
   border: 0;
   background: transparent;
   text-align: left;
-  width: 100%;
 }
 
 .profile-card:hover,
@@ -43,9 +49,36 @@
 }
 
 .profile-name {
+  overflow: hidden;
   color: var(--color-text);
   font-size: 13px;
   font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-settings-button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.profile-settings-button:hover,
+.profile-settings-button.is-active {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.profile-settings-button svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.5px;
 }
 
 .profile-page {
