@@ -17,10 +17,14 @@ import './Sidebar.css';
 function Sidebar({
   onHomeClick,
   isHome,
+  onProjectsClick,
+  isProjects,
   onInboxClick,
   isInbox,
   onCalendarClick,
   isCalendar,
+  onMyTasksClick,
+  isMyTasks,
   onProfileClick,
   isProfile,
   onSettingsClick,
@@ -63,7 +67,7 @@ function Sidebar({
   const primaryItems = [
     { label: labels?.Inbox || 'Inbox', Icon: LuInbox, onClick: onInboxClick, active: isInbox },
     { label: labels?.Calendar || 'Calendar', Icon: LuCalendarDays, onClick: onCalendarClick, active: isCalendar },
-    { label: labels?.MyTasks || 'My Tasks', Icon: LuListTodo },
+    { label: labels?.MyTasks || 'My Tasks', Icon: LuListTodo, onClick: onMyTasksClick, active: isMyTasks },
     { label: labels?.Favorites || 'Favorites', Icon: LuStar },
     { label: labels?.Notifications || 'Notifications', Icon: LuBell },
   ];
@@ -99,7 +103,7 @@ function Sidebar({
         </button>
         {primaryItems.map(({ label, Icon, onClick, active }) => (
           <button
-            className={`nav-item${active ? ' is-active' : ' nav-item-placeholder'}`}
+            className={`nav-item${active ? ' is-active' : !onClick ? ' nav-item-placeholder' : ''}`}
             key={label}
             type="button"
             disabled={!onClick}
@@ -111,7 +115,12 @@ function Sidebar({
           </button>
         ))}
         <p className="nav-section-label">{labels?.workspace || 'WORKSPACE'}</p>
-        <button className="nav-item nav-item-placeholder" type="button" disabled>
+        <button
+          className={`nav-item${isProjects ? ' is-active' : ''}`}
+          type="button"
+          onClick={onProjectsClick}
+          aria-current={isProjects ? 'page' : undefined}
+        >
           <span className="nav-icon" aria-hidden="true"><LuFolderKanban /></span>
           <span>{labels?.Projects || 'Projects'}</span>
         </button>

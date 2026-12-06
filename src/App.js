@@ -7,6 +7,7 @@ import SettingsPage from './components/Settings/SettingsPage';
 import InboxPage from './components/Inbox/InboxPage';
 import CalendarPage from './components/Calendar/CalendarPage';
 import ProjectWorkspace from './components/ProjectWorkspace/ProjectWorkspace';
+import MyTasksPage from './components/MyTasks/MyTasksPage';
 
 const sessionKey = 'click-up-session';
 
@@ -107,6 +108,11 @@ function App() {
           setActiveProjectId(null);
         }}
         isHome={activePage === 'home' && activeProjectId === null}
+        onProjectsClick={() => {
+          setActivePage('projects');
+          setActiveProjectId(null);
+        }}
+        isProjects={activePage === 'projects'}
         onInboxClick={() => {
           setActivePage('inbox');
           setActiveProjectId(null);
@@ -117,6 +123,11 @@ function App() {
           setActiveProjectId(null);
         }}
         isCalendar={activePage === 'calendar'}
+        onMyTasksClick={() => {
+          setActivePage('my-tasks');
+          setActiveProjectId(null);
+        }}
+        isMyTasks={activePage === 'my-tasks'}
         user={currentUser}
         projects={projects}
         activeProjectId={activeProjectId}
@@ -131,7 +142,7 @@ function App() {
         language={language}
       />
       <main className="main-content">
-        <div hidden={activePage !== 'home'}>
+        <div hidden={activePage !== 'home' && activePage !== 'projects'}>
           <ProjectWorkspace
             projects={projects}
             onProjectsChange={setProjects}
@@ -153,6 +164,11 @@ function App() {
         {activePage === 'calendar' && (
           <div className="workspace-content">
             <CalendarPage language={language} />
+          </div>
+        )}
+        {activePage === 'my-tasks' && (
+          <div className="workspace-content">
+            <MyTasksPage language={language} />
           </div>
         )}
         {activePage === 'settings' && (

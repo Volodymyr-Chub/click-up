@@ -124,3 +124,12 @@
     padding: 0 10px;
   }
 }
+
+.project-tabs-bar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
