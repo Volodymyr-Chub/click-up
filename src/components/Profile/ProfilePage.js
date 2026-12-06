@@ -1,14 +1,16 @@
+import { LuSettings } from 'react-icons/lu';
 import { RiUserStarFill } from 'react-icons/ri';
 import { getAvatarInitials } from './avatarUtils';
 import './Profile.css';
 
-function ProfilePage({ user, language }) {
+function ProfilePage({ user, language, onSettingsClick }) {
   const translations = {
     Українська: {
       account: 'ТВІЙ ОБЛІКОВИЙ ЗАПИС', title: 'Профіль', description: 'Інформація про твій профіль та особисті дані.',
       summary: 'Підсумок профілю', personal: 'Особиста інформація', fullName: 'Повне ім’я',
       birthDate: 'Дата народження', email: 'Електронна пошта', jobTitle: 'Посада', country: 'Країна',
       addName: 'Додай ім’я', addBirthDate: 'Додай дату народження', addEmail: 'Додай електронну пошту',
+      settings: 'Налаштування',
       addJob: 'Додай посаду', addCountry: 'Додай країну', yourName: 'Твоє ім’я', member: 'Учасник робочого простору',
     },
     Русский: {
@@ -16,6 +18,7 @@ function ProfilePage({ user, language }) {
       summary: 'Сводка профиля', personal: 'Личная информация', fullName: 'Полное имя',
       birthDate: 'Дата рождения', email: 'Электронная почта', jobTitle: 'Должность', country: 'Страна',
       addName: 'Добавь имя', addBirthDate: 'Добавь дату рождения', addEmail: 'Добавь электронную почту',
+      settings: 'Настройки',
       addJob: 'Добавь должность', addCountry: 'Добавь страну', yourName: 'Твое имя', member: 'Участник рабочего пространства',
     },
   };
@@ -24,6 +27,7 @@ function ProfilePage({ user, language }) {
     summary: 'Profile summary', personal: 'Personal information', fullName: 'Full name',
     birthDate: 'Date of birth', email: 'Email address', jobTitle: 'Job title', country: 'Country',
     addName: 'Add your name', addBirthDate: 'Add your date of birth', addEmail: 'Add your email address',
+    settings: 'Settings',
     addJob: 'Add your job title', addCountry: 'Add your country', yourName: 'Your name', member: 'Workspace member',
   };
   const dateLocale = language === 'Українська' ? 'uk-UA' : language === 'Русский' ? 'ru-RU' : 'en-US';
@@ -69,10 +73,18 @@ function ProfilePage({ user, language }) {
             )}
           </span>
         </div>
-        <div>
+        <div className="profile-summary-info">
           <h2>{user?.name || t.yourName}</h2>
           <p>{user?.jobTitle || t.member}</p>
         </div>
+        <button
+          className="profile-summary-settings"
+          type="button"
+          onClick={onSettingsClick}
+        >
+          <LuSettings aria-hidden="true" />
+          <span>{t.settings}</span>
+        </button>
       </section>
 
       <section className="profile-details" aria-labelledby="profile-details-title">

@@ -137,8 +137,6 @@ function App() {
         }}
         onProfileClick={() => setActivePage('profile')}
         isProfile={activePage === 'profile'}
-        onSettingsClick={() => setActivePage('settings')}
-        isSettings={activePage === 'settings'}
         language={language}
       />
       <main className="main-content">
@@ -153,7 +151,11 @@ function App() {
         </div>
         {activePage === 'profile' && (
           <div className="workspace-content">
-            <ProfilePage user={currentUser} language={language} />
+            <ProfilePage
+              user={currentUser}
+              language={language}
+              onSettingsClick={() => setActivePage('settings')}
+            />
           </div>
         )}
         {activePage === 'inbox' && (

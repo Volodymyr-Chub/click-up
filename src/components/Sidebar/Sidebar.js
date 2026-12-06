@@ -26,8 +26,6 @@ function Sidebar({
   isMyTasks,
   onProfileClick,
   isProfile,
-  onSettingsClick,
-  isSettings,
   language,
   user,
   projects,
@@ -146,9 +144,6 @@ function Sidebar({
           onClick={onProfileClick}
           isActive={isProfile}
           user={user}
-          onSettingsClick={onSettingsClick}
-          isSettings={isSettings}
-          language={language}
         />
       </div>
     </aside>

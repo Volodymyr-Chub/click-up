@@ -80,7 +80,7 @@
 }
 
 .nav-item.is-active {
-  background: var(--color-accent-soft);
+  background: var(--color-surface-hover);
   color: var(--color-accent);
   font-weight: 650;
 }
@@ -115,10 +115,6 @@
   width: 17px;
   height: 17px;
   stroke-width: 1.5px;
-}
-
-.nav-item.is-active .nav-icon {
-  color: var(--color-accent);
 }
 
 .nav-project-item {
