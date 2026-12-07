@@ -17,7 +17,7 @@
   gap: 9px;
   margin: 0 0 28px 5px;
   color: var(--color-text);
-  font-size: 21px;
+  font-size: 25px;
   font-weight: 750;
   letter-spacing: -1.1px;
   text-decoration: none;
@@ -25,12 +25,12 @@
 
 .brand-mark {
   display: grid;
-  width: 27px;
-  height: 27px;
+  width: 46px;
+  height: 46px;
   place-items: center;
   border-radius: 8px;
   color: var(--color-accent);
-  font-size: 24px;
+  font-size: 44px;
 }
 
 .brand-mark svg,
@@ -83,6 +83,10 @@
   background: var(--color-surface-hover);
   color: var(--color-accent);
   font-weight: 650;
+}
+
+.nav-item.is-active .nav-icon {
+  color: var(--color-accent);
 }
 
 .nav-item-placeholder:disabled {

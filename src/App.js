@@ -147,6 +147,7 @@ function App() {
             activeProjectId={activeProjectId}
             onActiveTabChange={setActiveProjectId}
             language={language}
+            user={currentUser}
           />
         </div>
         {activePage === 'profile' && (

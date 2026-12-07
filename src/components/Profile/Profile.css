@@ -1,5 +1,6 @@
 .profile-card {
   display: flex;
+  width: 100%;
   align-items: center;
   gap: 10px;
   min-width: 0;
@@ -8,6 +9,7 @@
   border: 0;
   background: transparent;
   text-align: left;
+  box-sizing: border-box;
 }
 
 .profile-card:hover,

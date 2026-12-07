@@ -6,10 +6,10 @@ import {
   LuHouse,
   LuInbox,
   LuListTodo,
-  LuSparkles,
   LuStar,
   LuTarget,
 } from 'react-icons/lu';
+import { PiShootingStarLight } from 'react-icons/pi';
 import Profile from '../Profile/Profile';
 import './Sidebar.css';
 
@@ -82,7 +82,7 @@ function Sidebar({
           onHomeClick();
         }}
       >
-        <span className="brand-mark"><LuSparkles /></span>
+        <span className="brand-mark"><PiShootingStarLight /></span>
         <span>clickup</span>
       </a>
 

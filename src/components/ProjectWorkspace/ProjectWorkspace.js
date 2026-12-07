@@ -7,7 +7,7 @@ import './ProjectWorkspace.css';
 
 const projectColors = ['#ffd21f', '#e6b800', '#f0ca55', '#c89f00', '#f5d76e'];
 
-function ProjectWorkspace({ projects, onProjectsChange, activeProjectId, onActiveTabChange, language }) {
+function ProjectWorkspace({ projects, onProjectsChange, activeProjectId, onActiveTabChange, language, user }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [openProjectIds, setOpenProjectIds] = useState([]);
 
@@ -28,11 +28,15 @@ function ProjectWorkspace({ projects, onProjectsChange, activeProjectId, onActiv
 
   function selectTab(projectId) {
     if (projectId !== null) {
+      const lastOpenedAt = new Date().toISOString();
       setOpenProjectIds((currentIds) => (
         currentIds.includes(projectId)
           ? currentIds
           : [...currentIds, projectId]
       ));
+      onProjectsChange((currentProjects) => currentProjects.map((project) => (
+        project.id === projectId ? { ...project, lastOpenedAt } : project
+      )));
     }
     onActiveTabChange(projectId);
   }
@@ -42,10 +46,13 @@ function ProjectWorkspace({ projects, onProjectsChange, activeProjectId, onActiv
       return;
     }
 
+    const createdAt = new Date().toISOString();
     const project = {
       id: `${Date.now()}`,
       name,
       color: projectColors[projects.length % projectColors.length],
+      createdAt,
+      lastOpenedAt: createdAt,
     };
     onProjectsChange((currentProjects) => [...currentProjects, project]);
     setOpenProjectIds((currentIds) => [...currentIds, project.id]);
@@ -80,6 +87,7 @@ function ProjectWorkspace({ projects, onProjectsChange, activeProjectId, onActiv
             onCreateProject={() => setIsDialogOpen(true)}
             onSelectProject={selectTab}
             language={language}
+            user={user}
           />
         )}
       </div>
